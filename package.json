@@ -2,7 +2,7 @@
   "name": "professional-portfolio",
   "private": true,
   "version": "1.0.0",
-  "homepage": "https://XianP25.github.io/Project-Portfolio",
+  "homepage": "https://XianP25.github.io/Portfolio",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,7 @@
     "emailjs": "^5.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-icons": "^5.0.1"
+    "react-icons": "^5.7.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.37",

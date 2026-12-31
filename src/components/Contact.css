@@ -1,6 +1,6 @@
 .contact-section {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  color: white;
+  background: #000000;
+  color: #ffffff;
   position: relative;
   overflow: hidden;
 }
@@ -12,8 +12,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  opacity: 0.3;
+  background: none;
+  opacity: 0;
 }
 
 .contact-section .section-title {
@@ -21,7 +21,7 @@
 }
 
 .contact-section .section-title::after {
-  background: linear-gradient(90deg, var(--highlight), #ff6b7f);
+  background: #ffffff;
 }
 
 .contact-section .section-description {
@@ -33,7 +33,7 @@
 .contact-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-2xl);
+  gap: 32px;
   position: relative;
   z-index: 1;
 }
@@ -42,8 +42,8 @@
 .contact-info {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
-  padding: var(--spacing-xl);
-  border-radius: var(--radius-lg);
+  padding: 32px;
+  border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -52,6 +52,12 @@
   font-weight: 700;
   margin-bottom: var(--spacing-md);
   color: white;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.contact-info:hover .info-title {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 .info-description {
@@ -86,7 +92,8 @@
 .method-icon {
   width: 50px;
   height: 50px;
-  background: linear-gradient(135deg, var(--highlight), #ff6b7f);
+  background: #ffffff;
+  color: #000000;
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
@@ -201,14 +208,53 @@
   padding: var(--spacing-md) var(--spacing-lg);
 }
 
-.success-message {
-  padding: var(--spacing-md) var(--spacing-lg);
-  background: rgba(22, 163, 74, 0.1);
-  border: 2px solid var(--success);
-  border-radius: var(--radius-md);
-  color: var(--success);
-  font-weight: 600;
-  animation: slideInUp 0.5s ease-in-out;
+.btn-submit:disabled {
+  cursor: wait;
+  opacity: 0.8;
+  transform: none;
+}
+
+.send-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.toast-message {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  max-width: 360px;
+  padding: 14px 18px;
+  border: 1px solid #000;
+  border-radius: 10px;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+  animation: toastFade 4s ease-in-out forwards;
+}
+
+.toast-message.success {
+  border-left: 6px solid #16a34a;
+}
+
+.toast-message.error {
+  border-left: 6px solid #dc2626;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes toastFade {
+  0% { opacity: 0; transform: translateY(12px); }
+  10%, 85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(12px); }
 }
 
 /* Responsive */

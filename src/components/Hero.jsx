@@ -5,6 +5,7 @@ export default function Hero() {
   const scrollToContact = () => {
     const element = document.getElementById('contact')
     if (element) {
+      window.history.pushState(null, '', '#contact')
       element.scrollIntoView({ behavior: 'smooth' })
     }
   }

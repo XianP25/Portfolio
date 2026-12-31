@@ -11,7 +11,8 @@ export default function Contact() {
     message: ''
   })
 
-  const [submitted, setSubmitted] = useState(false)
+  const [isSending, setIsSending] = useState(false)
+  const [toast, setToast] = useState(null)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -22,20 +23,40 @@ export default function Contact() {
   }
 
   const handleSubmit = async (e) => {
-      e.preventDefault();
-  
-  try {
-    await emailjs.send(
-      'service_h1q7j1k',
-      'template_si5yroq',
-      formData,
-      'YuAqkpTMl3cn7nF4t'
-    )
-    setSubmitted(true);
-  } catch (error) {
-    console.error(error);
-  }
-   
+    e.preventDefault()
+    setIsSending(true)
+    setToast(null)
+
+    try {
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error('EmailJS environment variables are not configured')
+      }
+
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          reply_to: formData.email,
+          to_email: 'Xtianp001@gmail.com'
+        },
+        publicKey
+      )
+      setToast({ type: 'success', message: "Message sent successfully! I'll get back to you soon." })
+      setFormData({ name: '', email: '', subject: '', message: '' })
+    } catch (error) {
+      console.error(error)
+      setToast({ type: 'error', message: 'Message could not be sent. Please try again.' })
+    } finally {
+      setIsSending(false)
+    }
   }
 
   const contactInfo = [
@@ -70,7 +91,7 @@ export default function Contact() {
       <div className="container">
         <h2 className="section-title">Get In Touch</h2>
         <p className="section-description">
-          Have a project in mind? Let's talk about it. Fill out the form below and I'll get back to you as soon as possible.
+        
         </p>
 
         <div className="contact-content">
@@ -165,13 +186,28 @@ export default function Contact() {
               ></textarea>
             </div>
 
-            <button type="submit" className="btn btn-primary btn-submit">
-              <FiSend /> Send Message
+            <button type="submit" className="btn btn-primary btn-submit" disabled={isSending}>
+              {isSending ? (
+                <>
+                  <span className="send-spinner" aria-hidden="true"></span>
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <FiSend /> Send Message
+                </>
+              )}
             </button>
 
-            {submitted && (
-              <div className="success-message">
-                ✓ Message sent successfully! I'll get back to you soon.
+            {toast && (
+              <div
+                className={`toast-message ${toast.type}`}
+                role={toast.type === 'error' ? 'alert' : 'status'}
+                onAnimationEnd={(event) => {
+                  if (event.animationName === 'toastFade') setToast(null)
+                }}
+              >
+                {toast.message}
               </div>
             )}
           </form>

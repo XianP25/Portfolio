@@ -18,7 +18,7 @@ export default function Journey() {
       id: 2,
       role: 'Skill Development',
       company: 'Self-Learning & Online Courses',
-      period: '2023 – Present',
+      period: 'Jun 2026 – Jul 2026',
       description: 'Continuously learning modern frameworks and tools to strengthen my full-stack skills.',
       achievements: [
         'Explored React and Node.js for dynamic web applications',
@@ -28,6 +28,19 @@ export default function Journey() {
     },
     {
       id: 3,
+      role: 'IT Officer',
+      company: 'Charoen Pokphand Foods Philippines',
+      period: 'Jul 2026 – Jan 2027',
+      description: 'Developed internal web-based systems that streamlined employee workflows, addressed operational needs, and improved the efficiency of business processes.',
+      achievements: [
+        'Gathered requirements directly from employees and translated them into practical web applications',
+        'Built and maintained internal systems for document control, maintenance reporting, and payment workflows',
+        'Developed approval systems and automated time-based notifications for responsible approvers',
+        'Provided technical support, troubleshooting, and system improvements for internal users'
+      ]
+    },
+    {
+      id: 4,
       role: 'Future Collaborations',
       company: 'To Be Written Together',
       period: 'Upcoming',

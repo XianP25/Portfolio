@@ -1,3 +1,4 @@
+import { FiTarget, FiZap, FiTool, FiTrendingUp } from 'react-icons/fi'
 import './About.css'
 
 export default function About() {
@@ -16,7 +17,7 @@ export default function About() {
 
             <div className="about-highlights">
               <div className="highlight-item">
-                <span className="highlight-icon">🎯</span>
+                <span className="highlight-icon" aria-hidden="true"><FiTarget /></span>
                 <div>
                   <h3>Problem Solving</h3>
                   <p>Approach complex challenges with creative, efficient solutions</p>
@@ -26,7 +27,7 @@ export default function About() {
               
 
               <div className="highlight-item">
-                <span className="highlight-icon">⚡</span>
+                <span className="highlight-icon" aria-hidden="true"><FiZap /></span>
                 <div>
                   <h3>Performance</h3>
                   <p>Optimize applications for speed, scalability, and user experience</p>
@@ -34,7 +35,7 @@ export default function About() {
               </div>
 
               <div className="highlight-item">
-                <span className="highlight-icon">🛠️</span>
+                <span className="highlight-icon" aria-hidden="true"><FiTool /></span>
                 <div>
                   <h3>Clean Code</h3>
                   <p>Write maintainable, well-documented code following best practices</p>
@@ -42,7 +43,7 @@ export default function About() {
               </div>
 
               <div className="highlight-item">
-                <span className="highlight-icon">🚀</span>
+                <span className="highlight-icon" aria-hidden="true"><FiTrendingUp /></span>
                 <div>
                   <h3>Innovation</h3>
                   <p>Stay updated with latest technologies and industry trends</p>
@@ -79,7 +80,11 @@ export default function About() {
             </div>
           </div>
         </div>
+        
       </div>
+      
     </section>
+    
+    
   )
 }

@@ -1,13 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FiMenu, FiX } from 'react-icons/fi'
 import './Navigation.css'
 
 export default function Navigation({ scrolled }) {
   const [isOpen, setIsOpen] = useState(false)
 
+  useEffect(() => {
+    const hash = window.location.hash.slice(1)
+    if (!hash) return
+
+    window.requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' })
+    })
+  }, [])
+
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId)
     if (element) {
+      window.history.pushState(null, '', `#${sectionId}`)
       element.scrollIntoView({ behavior: 'smooth' })
     }
     setIsOpen(false)
