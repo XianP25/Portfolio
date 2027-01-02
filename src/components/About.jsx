@@ -60,12 +60,12 @@ export default function About() {
 
           <div className="about-stats">
             <div className="stat-card">
-              <div className="stat-number">7+</div>
+              <div className="stat-number">8+</div>
               <div className="stat-label">Languages</div>
             </div>
 
             <div className="stat-card">
-              <div className="stat-number">2</div>
+              <div className="stat-number">6</div>
               <div className="stat-label">Projects Completed</div>
             </div>
 

@@ -1,6 +1,6 @@
 import emailjs from '@emailjs/browser'
 import { useState } from 'react'
-import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend, FiTwitter } from 'react-icons/fi'
+import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi'
 import './Contact.css'
 
 export default function Contact() {
@@ -82,8 +82,7 @@ export default function Contact() {
 
   const socialLinks = [
     { icon: FiGithub, label: 'GitHub', url: 'https://github.com/XianP25' },
-    { icon: FiLinkedin, label: 'LinkedIn', url: 'https://profile.indeed.com/?hl=en_PH&co=PH&from=gnav-title-webapp' },
-    { icon: FiTwitter, label: 'Twitter', url: '#' }
+    { icon: FiLinkedin, label: 'Professional Profile', url: 'https://profile.indeed.com/?hl=en_PH&co=PH&from=gnav-title-webapp' }
   ]
 
   return (
@@ -105,7 +104,18 @@ export default function Contact() {
               {contactInfo.map((info, idx) => {
                 const Icon = info.icon
                 return (
-                  <a key={idx} href={info.link} className="contact-method">
+                  <button
+                    key={idx}
+                    type="button"
+                    className="contact-method"
+                    onClick={() => {
+                      if (info.label === 'Location') {
+                        window.open(info.link, '_blank', 'noopener,noreferrer')
+                      } else {
+                        window.location.assign(info.link)
+                      }
+                    }}
+                  >
                     <div className="method-icon">
                       <Icon />
                     </div>
@@ -113,7 +123,7 @@ export default function Contact() {
                       <p className="method-label">{info.label}</p>
                       <p className="method-value">{info.value}</p>
                     </div>
-                  </a>
+                  </button>
                 )
               })}
             </div>
@@ -124,9 +134,15 @@ export default function Contact() {
                 {socialLinks.map((social, idx) => {
                   const Icon = social.icon
                   return (
-                    <a key={idx} href={social.url} className="social-icon" aria-label={social.label}>
+                    <button
+                      key={idx}
+                      type="button"
+                      className="social-icon"
+                      aria-label={social.label}
+                      onClick={() => window.open(social.url, '_blank', 'noopener,noreferrer')}
+                    >
                       <Icon />
-                    </a>
+                    </button>
                   )
                 })}
               </div>

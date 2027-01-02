@@ -52,12 +52,6 @@
   font-weight: 700;
   margin-bottom: var(--spacing-md);
   color: white;
-  transition: opacity var(--transition-base), transform var(--transition-base);
-}
-
-.contact-info:hover .info-title {
-  opacity: 0;
-  transform: translateY(-4px);
 }
 
 .info-description {
@@ -82,6 +76,10 @@
   border-radius: var(--radius-md);
   transition: all var(--transition-base);
   color: inherit;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
 }
 
 .contact-method:hover {
@@ -143,6 +141,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);
   border: 2px solid rgba(233, 69, 96, 0.3);
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;

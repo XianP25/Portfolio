@@ -1,6 +1,20 @@
 import emailjs from '@emailjs/browser'
 import { useEffect, useRef, useState } from 'react'
-import { FiX } from 'react-icons/fi'
+import {
+  FiX,
+  FiUser,
+  FiTool,
+  FiBriefcase,
+  FiMapPin,
+  FiFileText,
+  FiEdit3,
+  FiGithub,
+  FiLinkedin,
+  FiGlobe,
+  FiServer,
+  FiMessageCircle,
+  FiCheckCircle
+} from 'react-icons/fi'
 import './Footer.css'
 
 export default function Footer() {
@@ -137,18 +151,19 @@ export default function Footer() {
             <h4>Quick Links</h4>
             <ul className="footer-links">
               {[
-                ['About Me', 'about'],
-                ['Skills', 'skills'],
-                ['Projects', 'projects'],
-                ['Journey', 'journey']
-              ].map(([label, sectionId]) => (
+                [FiUser, 'About Me', 'about'],
+                [FiTool, 'Skills', 'skills'],
+                [FiBriefcase, 'Projects', 'projects'],
+                [FiMapPin, 'Journey', 'journey']
+              ].map(([Icon, label, sectionId]) => (
                 <li key={sectionId}>
                   <button
                     type="button"
                     className="footer-link-button"
                     onClick={() => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })}
                   >
-                    {label}
+                    <Icon size={16} aria-hidden="true" />
+                    <span>{label}</span>
                   </button>
                 </li>
               ))}
@@ -158,20 +173,35 @@ export default function Footer() {
           <div className="footer-section">
             <h4>Resources</h4>
             <ul className="footer-links">
-              <li><button type="button" className="footer-link-button" onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>Resume</button></li>
-              <li><button type="button" className="footer-link-button" onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>Blog</button></li>
-              <li><button type="button" className="footer-link-button" onClick={() => window.open('https://github.com/XianP25', '_blank', 'noopener,noreferrer')}>GitHub</button></li>
-              <li><button type="button" className="footer-link-button" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>LinkedIn</button></li>
+              {[
+                [FiFileText, 'Resume', () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })],
+                [FiEdit3, 'Blog', () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })],
+                [FiGithub, 'GitHub', () => window.open('https://github.com/XianP25', '_blank', 'noopener,noreferrer')],
+                [FiLinkedin, 'LinkedIn', () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })]
+              ].map(([Icon, label, action]) => (
+                <li key={label}>
+                  <button type="button" className="footer-link-button" onClick={action}>
+                    <Icon size={16} aria-hidden="true" />
+                    <span>{label}</span>
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div className="footer-section">
             <h4>Services</h4>
             <ul className="footer-links">
-              {['Web Development', 'API Development', 'Consultation', 'Code Review'].map((service) => (
+              {[
+                [FiGlobe, 'Web Development'],
+                [FiServer, 'API Development'],
+                [FiMessageCircle, 'Consultation'],
+                [FiCheckCircle, 'Code Review']
+              ].map(([Icon, service]) => (
                 <li key={service}>
                   <button type="button" className="service-link" onClick={() => openService(service)}>
-                    {service}
+                    <Icon size={16} aria-hidden="true" />
+                    <span>{service}</span>
                   </button>
                 </li>
               ))}

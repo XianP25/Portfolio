@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react'
 import { FiMenu, FiX } from 'react-icons/fi'
+import {
+  CodeXml,
+  UserRound,
+  Layers3,
+  BriefcaseBusiness,
+  Route,
+  Mail
+} from 'lucide-react'
 import './Navigation.css'
 
 export default function Navigation({ scrolled }) {
@@ -24,11 +32,11 @@ export default function Navigation({ scrolled }) {
   }
 
   const navLinks = [
-    { label: 'About', id: 'about' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Journey', id: 'journey' },
-    { label: 'Contact', id: 'contact' }
+    { label: 'About', id: 'about', icon: UserRound },
+    { label: 'Skills', id: 'skills', icon: Layers3 },
+    { label: 'Projects', id: 'projects', icon: BriefcaseBusiness },
+    { label: 'Journey', id: 'journey', icon: Route },
+    { label: 'Contact', id: 'contact', icon: Mail }
   ]
 
   return (
@@ -53,7 +61,8 @@ export default function Navigation({ scrolled }) {
                 className="nav-link"
                 onClick={() => scrollToSection(link.id)}
               >
-                {link.label}
+                <link.icon className="nav-link-icon" size={16} aria-hidden="true" />
+                <span>{link.label}</span>
               </button>
             </li>
           ))}

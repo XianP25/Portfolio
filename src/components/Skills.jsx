@@ -10,7 +10,9 @@ import {
   FiLock,
   FiKey,
   FiLayers,
-  FiGrid
+  FiGrid,
+  FiCoffee,
+  FiTerminal
 } from 'react-icons/fi'
 import {
   SiReact,
@@ -23,9 +25,17 @@ import {
   SiExpress,
   SiMysql,
   SiGit,
-  SiN8N
+  SiN8N,
+  SiPython,
+  SiClaude,
+  SiDotnet,
+  SiUbuntu,
+  SiXampp
 } from 'react-icons/si'
-import { VscCode } from 'react-icons/vsc'
+import { VscCode, VscOpenai } from 'react-icons/vsc'
+import {
+  DiVisualstudio
+} from "react-icons/di";
 import './Skills.css'
 
 export default function Skills() {
@@ -86,6 +96,7 @@ export default function Skills() {
   const developmentTools = [
     { name: 'Git & GitHub', experience: '1 year', level: 68, icon: SiGit },
     { name: 'Visual Studio Code', experience: '3 years, 2 months', level: 88, icon: VscCode },
+    { name: 'Visual Studio 2022', experience: '1 year, 6 months', level: 72, icon: DiVisualstudio },
     { name: 'Application Deployment', experience: '8 months', level: 58, icon: FiShare2 },
     { name: 'Software Testing & Debugging', experience: '1 year, 6 months', level: 72, icon: FiTool }
   ]
@@ -96,9 +107,9 @@ export default function Skills() {
       icon: FiGrid,
       accent: 'purple',
       items: [
-        { name: 'Python', icon: null },
-        { name: 'Java', icon: null },
-        { name: 'Visual Basic', icon: null },
+        { name: 'Python', icon: SiPython },
+        { name: 'Java', icon: FiCoffee },
+        { name: 'Visual Basic', icon: FiGrid },
         { name: 'JavaScript', icon: SiJavascript },
         { name: 'PHP', icon: SiPhp },
         { name: 'SQL', icon: FiDatabase }
@@ -113,7 +124,7 @@ export default function Skills() {
         { name: 'Node.js', icon: SiNodedotjs },
         { name: 'MySQL', icon: SiMysql },
         { name: 'Express', icon: SiExpress },
-        { name: '.NET 9', icon: FiGrid }
+        { name: '.NET 9', icon: SiDotnet }
       ]
     },
     {
@@ -122,10 +133,11 @@ export default function Skills() {
       accent: 'orange',
       items: [
         { name: 'MySQL', icon: SiMysql },
-        { name: 'XAMPP', icon: FiServer },
+        { name: 'XAMPP', icon: SiXampp },
         { name: 'Supabase', icon: FiDatabase },
-        { name: 'Claude Agent', icon: FiCode },
-        { name: 'Visual Studio 2022', icon: VscCode },
+        { name: 'Claude Agent', icon: SiClaude },
+        { name: 'ChatGPT Agent', icon: VscOpenai },
+        { name: 'Visual Studio 2022', icon: DiVisualstudio },
         { name: 'VS Code', icon: VscCode }
       ]
     },

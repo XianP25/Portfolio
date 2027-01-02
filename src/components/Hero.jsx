@@ -35,15 +35,24 @@ export default function Hero() {
           </div>
 
           <div className="hero-social">
-            <a href="https://github.com/XianP25" className="social-link" aria-label="GitHub"  target="_blank" rel="noopener noreferrer">
-              <FiGithub />
-            </a>
-            <a href="https://profile.indeed.com/?hl=en_PH&co=PH&from=gnav-title-webapp" className="social-link" aria-label="Indeed" target="_blank" rel="noopener noreferrer">
-              <FiLinkedin />
-            </a>
-            <a href="mailto:xtianp001@gmail.com" className="social-link" aria-label="Email">
-              <FiMail />
-            </a>
+            <span className="social-tooltip">
+              <button type="button" className="social-link" aria-label="GitHub" onClick={() => window.open('https://github.com/XianP25', '_blank', 'noopener,noreferrer')}>
+                <FiGithub />
+              </button>
+              <span className="social-tooltip-label" role="tooltip">GitHub</span>
+            </span>
+            <span className="social-tooltip">
+              <button type="button" className="social-link" aria-label="Indeed" onClick={() => window.open('https://profile.indeed.com/?hl=en_PH&co=PH&from=gnav-title-webapp', '_blank', 'noopener,noreferrer')}>
+                <FiLinkedin />
+              </button>
+              <span className="social-tooltip-label" role="tooltip">Indeed</span>
+            </span>
+            <span className="social-tooltip">
+              <button type="button" className="social-link" aria-label="Email" onClick={() => window.open('mailto:xtianp001@gmail.com')}>
+                <FiMail />
+              </button>
+              <span className="social-tooltip-label" role="tooltip">Email</span>
+            </span>
           </div>
         </div>
 
